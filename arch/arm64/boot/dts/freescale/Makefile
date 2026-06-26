@@ -1165,7 +1165,8 @@ DTC_FLAGS_imx95-19x19-verdin-rpmsg := -@
 dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-verdin-rpmsg.dtb
 
 dtb-$(CONFIG_ARCH_MXC) += imx95-navqb.dtb
-dtb-$(CONFIG_ARCH_MXC) += imx95-navqb-display.dtb
+dtb-$(CONFIG_ARCH_MXC) += imx95-navqb-display-5inch.dtb
+dtb-$(CONFIG_ARCH_MXC) += imx95-navqb-display-7inch.dtb
 dtb-$(CONFIG_ARCH_MXC) += imx95-navqb-lt8912b.dtb
 dtb-$(CONFIG_ARCH_MXC) += imx95-navqb-sfp.dtb
 
