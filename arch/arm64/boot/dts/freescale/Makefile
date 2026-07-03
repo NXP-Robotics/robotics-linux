@@ -1165,10 +1165,22 @@ DTC_FLAGS_imx95-19x19-verdin-rpmsg := -@
 dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-verdin-rpmsg.dtb
 
 dtb-$(CONFIG_ARCH_MXC) += imx95-navqb.dtb
-dtb-$(CONFIG_ARCH_MXC) += imx95-navqb-display-5inch.dtb
-dtb-$(CONFIG_ARCH_MXC) += imx95-navqb-display-7inch.dtb
-dtb-$(CONFIG_ARCH_MXC) += imx95-navqb-lt8912b.dtb
 dtb-$(CONFIG_ARCH_MXC) += imx95-navqb-sfp.dtb
+
+# NavQ-B swappable camera / display modules (device-tree overlays).
+# Named after the physical board-to-board connectors:
+#   csi_b2b    = port A, CSI-only connector          (SoC CSI0)
+#   dsicsi_b2b = port B, DSI/CSI combo connector      (SoC CSI1 or DSI)
+DTC_FLAGS_imx95-navqb := -@
+dtb-$(CONFIG_ARCH_MXC) += imx95-navqb-csi_b2b-imx219.dtbo
+dtb-$(CONFIG_ARCH_MXC) += imx95-navqb-csi_b2b-imx477.dtbo
+dtb-$(CONFIG_ARCH_MXC) += imx95-navqb-csi_b2b-os08a20.dtbo
+dtb-$(CONFIG_ARCH_MXC) += imx95-navqb-dsicsi_b2b-imx219.dtbo
+dtb-$(CONFIG_ARCH_MXC) += imx95-navqb-dsicsi_b2b-imx477.dtbo
+dtb-$(CONFIG_ARCH_MXC) += imx95-navqb-dsicsi_b2b-os08a20.dtbo
+dtb-$(CONFIG_ARCH_MXC) += imx95-navqb-dsicsi_b2b-disp-5inch.dtbo
+dtb-$(CONFIG_ARCH_MXC) += imx95-navqb-dsicsi_b2b-disp-7inch.dtbo
+dtb-$(CONFIG_ARCH_MXC) += imx95-navqb-dsicsi_b2b-lt8912b.dtbo
 
 imx95-19x19-verdin-adv7535-dtbs := imx95-19x19-verdin.dtb imx95-19x19-verdin-adv7535.dtbo
 dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-verdin-adv7535.dtb
