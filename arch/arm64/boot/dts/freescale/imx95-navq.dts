@@ -35,8 +35,62 @@
 		serial0 = &lpuart1;
 	};
 
+	cam24m: cam24m {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <24000000>;
+		clock-output-names = "cam24m";
+	};
+
 	chosen {
 		stdout-path = &lpuart1;
+	};
+
+	cm7: imx95-cm7 {
+		compatible = "fsl,imx95-cm7";
+		mbox-names = "tx", "rx", "rxdb";
+		mboxes = <&mu7 0 1
+			  &mu7 1 1
+			  &mu7 3 1>;
+		memory-region = <&vdevbuffer>, <&vdev0vring0>, <&vdev0vring1>,
+				<&vdev1vring0>, <&vdev1vring1>, <&rsc_table>;
+		/* cpuid and lmmid must align with SM firmware */
+		fsl,cpu-id = <1>;
+		fsl,lmm-id = <1>;
+		fsl,startup-delay-ms = <50>;
+
+		status = "okay";
+	};
+
+	leds {
+		compatible = "gpio-leds";
+
+		led-blue {
+			default-state = "off";
+			gpios = <&i2c4_ioexp20 13 GPIO_ACTIVE_HIGH>;
+			label = "blue:status";
+			linux,default-trigger = "heartbeat";
+		};
+
+		led-green {
+			default-state = "off";
+			gpios = <&i2c4_ioexp20 12 GPIO_ACTIVE_HIGH>;
+			label = "green:status";
+		};
+
+		led-red {
+			default-state = "off";
+			gpios = <&i2c4_ioexp20 11 GPIO_ACTIVE_HIGH>;
+			label = "red:status";
+			linux,default-trigger = "panic";
+		};
+
+		sw-led {
+			default-state = "off";
+			gpios = <&i2c4_ioexp20 14 GPIO_ACTIVE_HIGH>;
+			label = "sw:status";
+			linux,default-trigger = "timer";
+		};
 	};
 
 	memory@80000000 {
@@ -44,11 +98,117 @@
 		reg = <0x0 0x80000000 0 0x80000000>;
 	};
 
+	mali_pma: protected-memory-allocator {
+		 compatible = "arm,protected-memory-allocator";
+		 memory-region = <&mali_protected>;
+	};
+
 	fan0: pwm-fan {
 		compatible = "pwm-fan";
 		#cooling-cells = <2>;
 		cooling-levels = <64 128 192 255>;
 		pwms = <&tpm6 2 4000000 PWM_POLARITY_INVERTED>;
+	};
+
+	reg_vddl: regulator-1p2v {
+		compatible = "regulator-fixed";
+		regulator-max-microvolt = <1200000>;
+		regulator-min-microvolt = <1200000>;
+		regulator-name = "1P2V";
+	};
+
+	reg_1p8v: regulator-1p8v {
+		compatible = "regulator-fixed";
+		regulator-max-microvolt = <1800000>;
+		regulator-min-microvolt = <1800000>;
+		regulator-name = "+V1.8_SW";
+	};
+
+	reg_vana: regulator-2p8v {
+		compatible = "regulator-fixed";
+		regulator-max-microvolt = <2800000>;
+		regulator-min-microvolt = <2800000>;
+		regulator-name = "2P8V";
+	};
+
+	reg_3p3v: regulator-3p3v {
+		compatible = "regulator-fixed";
+		regulator-max-microvolt = <3300000>;
+		regulator-min-microvolt = <3300000>;
+		regulator-name = "+V3.3_SW";
+	};
+
+	reg_vref_1v8: regulator-adc-vref {
+		compatible = "regulator-fixed";
+		regulator-max-microvolt = <1800000>;
+		regulator-min-microvolt = <1800000>;
+		regulator-name = "vref_1v8";
+	};
+
+	reg_cam: regulator-cam {
+		compatible = "regulator-fixed";
+		regulator-max-microvolt = <1800000>;
+		regulator-min-microvolt = <1800000>;
+		regulator-name = "reg_cam";
+	};
+
+	reg_can1_en: regulator-can1-en {
+		compatible = "regulator-fixed";
+		enable-active-high;
+		gpio = <&i2c4_ioexp20 0 GPIO_ACTIVE_HIGH>;
+		regulator-max-microvolt = <3300000>;
+		regulator-min-microvolt = <3300000>;
+		regulator-name = "can1-en";
+	};
+
+	reg_can1_stby: regulator-can1-stby {
+		compatible = "regulator-fixed";
+		enable-active-high;
+		gpio = <&i2c4_ioexp20 1 GPIO_ACTIVE_HIGH>;
+		regulator-max-microvolt = <3300000>;
+		regulator-min-microvolt = <3300000>;
+		regulator-name = "can1-stby";
+		vin-supply = <&reg_can1_en>;
+	};
+
+	reg_pcie0: regulator-pcie0 {
+		compatible = "regulator-fixed";
+		enable-active-low;
+		gpio = <&i2c3_ioexp23 0 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
+		regulator-always-on;
+		regulator-max-microvolt = <3300000>;
+		regulator-min-microvolt = <3300000>;
+		regulator-name = "M2_KEYM_PWREN_B";
+	};
+
+	reg_pcie1: regulator-pcie1 {
+		compatible = "regulator-fixed";
+		enable-active-low;
+		gpio = <&i2c3_ioexp23 2 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
+		off-on-delay-us = <100000>;
+		regulator-max-microvolt = <3300000>;
+		regulator-min-microvolt = <3300000>;
+		regulator-name = "M2_KEYB_PWREN_B";
+		startup-delay-us = <500000>;
+	};
+
+	reg_usdhc2_vmmc: regulator-usdhc2 {
+		compatible = "regulator-fixed";
+		enable-active-high;
+		gpio = <&gpio3 7 GPIO_ACTIVE_HIGH>;
+		off-on-delay-us = <12000>;
+		pinctrl-0 = <&pinctrl_reg_usdhc2_vmmc>;
+		pinctrl-names = "default";
+		regulator-max-microvolt = <3300000>;
+		regulator-min-microvolt = <3300000>;
+		regulator-name = "VDD_SD2_3V3";
+	};
+
+	reg_usdhc3_vmmc: regulator-usdhc3 {
+		compatible = "regulator-fixed";
+		regulator-max-microvolt = <3300000>;
+		regulator-min-microvolt = <3300000>;
+		regulator-name = "vmmcusdhc3_fixed";
 	};
 
 	reserved-memory {
@@ -62,11 +222,6 @@
 			reusable;
 			size = <0 0x3c000000>;
 			linux,cma-default;
-		};
-
-		vpu_boot: vpu-boot@a0000000 {
-			reg = <0 0xa0000000 0 0x100000>;
-			no-map;
 		};
 
 		mali_protected: mali-protected {
@@ -94,14 +249,29 @@
 			no-map;
 		};
 
+		vdevbuffer: vdevbuffer@88020000 {
+			compatible = "shared-dma-pool";
+			reg = <0 0x88020000 0 0x100000>;
+			no-map;
+		};
+
 		rsc_table: rsc-table@88220000 {
 			reg = <0 0x88220000 0 0x1000>;
 			no-map;
 		};
 
-		vdevbuffer: vdevbuffer@88020000 {
-			compatible = "shared-dma-pool";
-			reg = <0 0x88020000 0 0x100000>;
+                uboolspl: uboolspl@88240000 {
+	                reg = <0 0x88240000 0 0x58000>;
+			no-map;
+                };
+
+		m7text: m7text@90000000 {
+			reg = <0 0x90000000 0 0x400000>;
+			no-map;
+		};
+
+		vpu_boot: vpu-boot@a0000000 {
+			reg = <0 0xa0000000 0 0x100000>;
 			no-map;
 		};
 
@@ -110,182 +280,12 @@
 			reg = <0 0xa4120000 0 0x100000>;
 			no-map;
 		};
-
-		m7text: m7text@90000000 {
-			reg = <0 0x90000000 0 0x400000>;
-			no-map;
-		};
-
-                uboolspl: uboolspl@88240000 {
-	                reg = <0 0x88240000 0 0x58000>;
-			no-map;
-                };
-	};
-
-	reg_1p8v: regulator-1p8v {
-		compatible = "regulator-fixed";
-		regulator-max-microvolt = <1800000>;
-		regulator-min-microvolt = <1800000>;
-		regulator-name = "+V1.8_SW";
-	};
-
-	reg_3p3v: regulator-3p3v {
-		compatible = "regulator-fixed";
-		regulator-max-microvolt = <3300000>;
-		regulator-min-microvolt = <3300000>;
-		regulator-name = "+V3.3_SW";
-	};
-
-	reg_usdhc2_vmmc: regulator-usdhc2 {
-		compatible = "regulator-fixed";
-		enable-active-high;
-		gpio = <&gpio3 7 GPIO_ACTIVE_HIGH>;
-		off-on-delay-us = <12000>;
-		pinctrl-0 = <&pinctrl_reg_usdhc2_vmmc>;
-		pinctrl-names = "default";
-		regulator-max-microvolt = <3300000>;
-		regulator-min-microvolt = <3300000>;
-		regulator-name = "VDD_SD2_3V3";
-	};
-
-	reg_usdhc3_vmmc: regulator-usdhc3 {
-		compatible = "regulator-fixed";
-		regulator-max-microvolt = <3300000>;
-		regulator-min-microvolt = <3300000>;
-		regulator-name = "vmmcusdhc3_fixed";
-	};
-
-	reg_vref_1v8: regulator-adc-vref {
-		compatible = "regulator-fixed";
-		regulator-max-microvolt = <1800000>;
-		regulator-min-microvolt = <1800000>;
-		regulator-name = "vref_1v8";
-	};
-
-	reg_can1_stby: regulator-can1-stby {
-		compatible = "regulator-fixed";
-		enable-active-high;
-		gpio = <&i2c4_ioexp20 1 GPIO_ACTIVE_HIGH>;
-		regulator-max-microvolt = <3300000>;
-		regulator-min-microvolt = <3300000>;
-		regulator-name = "can1-stby";
-		vin-supply = <&reg_can1_en>;
-	};
-
-	reg_can1_en: regulator-can1-en {
-		compatible = "regulator-fixed";
-		enable-active-high;
-		gpio = <&i2c4_ioexp20 0 GPIO_ACTIVE_HIGH>;
-		regulator-max-microvolt = <3300000>;
-		regulator-min-microvolt = <3300000>;
-		regulator-name = "can1-en";
 	};
 
 	usdhc3_pwrseq: usdhc3-pwrseq {
 		compatible = "mmc-pwrseq-simple";
 		post-power-on-delay-ms = <200>;
 		reset-gpios = <&i2c3_ioexp23 16 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
-	};
-
-	reg_pcie0: regulator-pcie0 {
-		compatible = "regulator-fixed";
-		enable-active-low;
-		gpio = <&i2c3_ioexp23 0 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
-		regulator-always-on;
-		regulator-max-microvolt = <3300000>;
-		regulator-min-microvolt = <3300000>;
-		regulator-name = "M2_KEYM_PWREN_B";
-	};
-
-	reg_pcie1: regulator-pcie1 {
-		compatible = "regulator-fixed";
-		enable-active-low;
-		gpio = <&i2c3_ioexp23 2 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
-		off-on-delay-us = <100000>;
-		regulator-max-microvolt = <3300000>;
-		regulator-min-microvolt = <3300000>;
-		regulator-name = "M2_KEYB_PWREN_B";
-		startup-delay-us = <500000>;
-	};
-
-	reg_vana: regulator-2p8v {
-		compatible = "regulator-fixed";
-		regulator-max-microvolt = <2800000>;
-		regulator-min-microvolt = <2800000>;
-		regulator-name = "2P8V";
-	};
-
-	reg_vddl: regulator-1p2v {
-		compatible = "regulator-fixed";
-		regulator-max-microvolt = <1200000>;
-		regulator-min-microvolt = <1200000>;
-		regulator-name = "1P2V";
-	};
-
-	reg_cam: regulator-cam {
-		compatible = "regulator-fixed";
-		regulator-max-microvolt = <1800000>;
-		regulator-min-microvolt = <1800000>;
-		regulator-name = "reg_cam";
-	};
-
-	cam24m: cam24m {
-		compatible = "fixed-clock";
-		#clock-cells = <0>;
-		clock-frequency = <24000000>;
-		clock-output-names = "cam24m";
-	};
-
-	cm7: imx95-cm7 {
-		compatible = "fsl,imx95-cm7";
-		mbox-names = "tx", "rx", "rxdb";
-		mboxes = <&mu7 0 1
-			  &mu7 1 1
-			  &mu7 3 1>;
-		memory-region = <&vdevbuffer>, <&vdev0vring0>, <&vdev0vring1>,
-				<&vdev1vring0>, <&vdev1vring1>, <&rsc_table>;
-		/* cpuid and lmmid must align with SM firmware */
-		fsl,cpu-id = <1>;
-		fsl,lmm-id = <1>;
-		fsl,startup-delay-ms = <50>;
-
-		status = "okay";
-	};
-
-	mali_pma: protected-memory-allocator {
-		 compatible = "arm,protected-memory-allocator";
-		 memory-region = <&mali_protected>;
-	};
-
-	leds {
-		compatible = "gpio-leds";
-
-		led-red {
-			default-state = "off";
-			gpios = <&i2c4_ioexp20 11 GPIO_ACTIVE_HIGH>;
-			label = "red:status";
-			linux,default-trigger = "panic";
-		};
-
-		led-green {
-			default-state = "off";
-			gpios = <&i2c4_ioexp20 12 GPIO_ACTIVE_HIGH>;
-			label = "green:status";
-		};
-
-		led-blue {
-			default-state = "off";
-			gpios = <&i2c4_ioexp20 13 GPIO_ACTIVE_HIGH>;
-			label = "blue:status";
-			linux,default-trigger = "heartbeat";
-		};
-
-		sw-led {
-			default-state = "off";
-			gpios = <&i2c4_ioexp20 14 GPIO_ACTIVE_HIGH>;
-			label = "sw:status";
-			linux,default-trigger = "timer";
-		};
 	};
 };
 
@@ -397,12 +397,6 @@
 
 		status = "okay";
 
-		rtl8211_pme_int_b: rtl8211-pme-int-b {
-			gpio-hog;
-			gpios = <0 (GPIO_ACTIVE_LOW)>;
-			input;
-		};
-
 		/* eth_wake_int can be used for both these SJA1110 i/o depending on R552 and R580:
 		 *	- WAKE_IN_OUT (wakeup)
 		 *	- INT_N (interrupt)
@@ -411,6 +405,12 @@
 		eth_wake_int: eth-wake-int {
 			gpio-hog;
 			gpios = <2 (GPIO_ACTIVE_LOW)>;
+			input;
+		};
+
+		rtl8211_pme_int_b: rtl8211-pme-int-b {
+			gpio-hog;
+			gpios = <0 (GPIO_ACTIVE_LOW)>;
 			input;
 		};
 	};
@@ -423,34 +423,40 @@
 
 		status = "okay";
 
-		m2_keyb_fcpo_b: m2-keyb-fcpo-b {
+		iw612_bt15_4_wake_in: iw612-bt15-4-wake-in {
 			gpio-hog;
-			gpios = <4 GPIO_OPEN_DRAIN>;
-			output-high;
+			gpios = <22 GPIO_ACTIVE_HIGH>;
+			output-low;
 		};
 
-		m2_keyb_reset_b: m2-keyb-reset-b {
+		iw612_ind_rst_15_4: iw612-ind-rst-15-4 {
 			gpio-hog;
-			gpios = <5 GPIO_OPEN_DRAIN>;
-			output-high;
+			gpios = <19 GPIO_ACTIVE_HIGH>;
+			output-low;
 		};
 
-		m2_keyb_wdisable1_b: m2-keyb-wdisable1-b {
+		iw612_ind_rst_bt: iw612-ind-rst-bt {
 			gpio-hog;
-			gpios = <6 GPIO_OPEN_DRAIN>;
-			output-high;
+			gpios = <18 GPIO_ACTIVE_HIGH>;
+			output-low;
 		};
 
-		m2_keyb_wdisable2_b: m2-keyb-wdisable2-b {
+		iw612_ind_rst_wl: iw612-ind-rst-wl {
 			gpio-hog;
-			gpios = <7 GPIO_OPEN_DRAIN>;
-			output-high;
+			gpios = <17 GPIO_ACTIVE_HIGH>;
+			output-low;
 		};
 
-		m2_keym_pedet: m2-keym-pedet {
+		iw612_rst_ind: iw612-rst-ind {
 			gpio-hog;
-			gpios = <8 GPIO_ACTIVE_LOW>;
+			gpios = <20 GPIO_ACTIVE_HIGH>;
 			input;
+		};
+
+		iw612_wl_wake_in: iw612-wl-wake-in {
+			gpio-hog;
+			gpios = <21 GPIO_ACTIVE_HIGH>;
+			output-low;
 		};
 
 		m2_keyb_config0: m2-keyb-config0 {
@@ -477,6 +483,12 @@
 			input;
 		};
 
+		m2_keyb_fcpo_b: m2-keyb-fcpo-b {
+			gpio-hog;
+			gpios = <4 GPIO_OPEN_DRAIN>;
+			output-high;
+		};
+
 		m2_keyb_gpio5: m2-keyb-gpio5 {
 			gpio-hog;
 			gpios = <13 GPIO_ACTIVE_LOW>;
@@ -495,40 +507,28 @@
 			input;
 		};
 
-		iw612_ind_rst_wl: iw612-ind-rst-wl {
+		m2_keyb_reset_b: m2-keyb-reset-b {
 			gpio-hog;
-			gpios = <17 GPIO_ACTIVE_HIGH>;
-			output-low;
+			gpios = <5 GPIO_OPEN_DRAIN>;
+			output-high;
 		};
 
-		iw612_ind_rst_bt: iw612-ind-rst-bt {
+		m2_keyb_wdisable1_b: m2-keyb-wdisable1-b {
 			gpio-hog;
-			gpios = <18 GPIO_ACTIVE_HIGH>;
-			output-low;
+			gpios = <6 GPIO_OPEN_DRAIN>;
+			output-high;
 		};
 
-		iw612_ind_rst_15_4: iw612-ind-rst-15-4 {
+		m2_keyb_wdisable2_b: m2-keyb-wdisable2-b {
 			gpio-hog;
-			gpios = <19 GPIO_ACTIVE_HIGH>;
-			output-low;
+			gpios = <7 GPIO_OPEN_DRAIN>;
+			output-high;
 		};
 
-		iw612_rst_ind: iw612-rst-ind {
+		m2_keym_pedet: m2-keym-pedet {
 			gpio-hog;
-			gpios = <20 GPIO_ACTIVE_HIGH>;
+			gpios = <8 GPIO_ACTIVE_LOW>;
 			input;
-		};
-
-		iw612_wl_wake_in: iw612-wl-wake-in {
-			gpio-hog;
-			gpios = <21 GPIO_ACTIVE_HIGH>;
-			output-low;
-		};
-
-		iw612_bt15_4_wake_in: iw612-bt15-4-wake-in {
-			gpio-hog;
-			gpios = <22 GPIO_ACTIVE_HIGH>;
-			output-low;
 		};
 
 		p3h_cp_sel: p3h-cp-sel {
@@ -637,16 +637,16 @@
 
 		status = "okay";
 
-		can_power_en: can-power-en {
-			gpio-hog;
-			gpios = <7 GPIO_ACTIVE_HIGH>;
-			output-high;
-		};
-
 		can1_en: can1-en {
 			gpio-hog;
 			gpios = <0 GPIO_ACTIVE_HIGH>;
 			output-high;
+		};
+
+		can1_err_n: can1-err-n {
+			gpio-hog;
+			gpios = <8 GPIO_ACTIVE_LOW>;
+			input;
 		};
 
 		can1_stb_n: can1-stb-n {
@@ -661,28 +661,28 @@
 			output-high;
 		};
 
-		can2_stb_n: can2-stb-n {
-			gpio-hog;
-			gpios = <3 GPIO_ACTIVE_HIGH>;
-			output-high;
-		};
-
-		can1_err_n: can1-err-n {
-			gpio-hog;
-			gpios = <8 GPIO_ACTIVE_LOW>;
-			input;
-		};
-
 		can2_err_n: can2-err-n {
 			gpio-hog;
 			gpios = <9 GPIO_ACTIVE_LOW>;
 			input;
 		};
 
+		can2_stb_n: can2-stb-n {
+			gpio-hog;
+			gpios = <3 GPIO_ACTIVE_HIGH>;
+			output-high;
+		};
+
 		can3_err_n: can3-err-n {
 			gpio-hog;
 			gpios = <10 GPIO_ACTIVE_LOW>;
 			input;
+		};
+
+		can_power_en: can-power-en {
+			gpio-hog;
+			gpios = <7 GPIO_ACTIVE_HIGH>;
+			output-high;
 		};
 	};
 };
@@ -1110,6 +1110,10 @@
 			   <IMX95_PAD_CCM_CLKO4__CAN3_RX				0x39e>;
 	};
 
+	pinctrl_flexspi1_reset: flexspi1-reset-grp {
+		fsl,pins = <IMX95_PAD_XSPI1_SS1_B__GPIO5_IO_BIT11			0x3fe>;
+	};
+
 	pinctrl_flexspi1: flexspi1grp {
 		fsl,pins = <IMX95_PAD_XSPI1_SS0_B__FLEXSPI1_A_SS0_B			0x3fe>,
 			   <IMX95_PAD_XSPI1_SCLK__FLEXSPI1_A_SCLK			0x07e>,
@@ -1124,8 +1128,18 @@
 			   <IMX95_PAD_XSPI1_DATA7__FLEXSPI1_A_DATA_BIT7			0x002>;
 	};
 
-	pinctrl_flexspi1_reset: flexspi1-reset-grp {
-		fsl,pins = <IMX95_PAD_XSPI1_SS1_B__GPIO5_IO_BIT11			0x3fe>;
+	pinctrl_i2c3_ioexp21: i2c3-ioexp21grp {
+		fsl,pins = <IMX95_PAD_ENET2_RD3__GPIO4_IO_BIT27				0x31e>;
+	};
+
+	pinctrl_i3c2: i3c2grp {
+		fsl,pins = <IMX95_PAD_ENET1_MDC__I3C2_SCL				0x40001106>,
+			   <IMX95_PAD_ENET1_MDIO__I3C2_SDA				0x40001106>;
+	};
+
+	pinctrl_i3c2_sleep: i3c2sleepgrp {
+		fsl,pins = <IMX95_PAD_ENET1_MDC__GPIO4_IO_BIT0				0x31e>,
+			   <IMX95_PAD_ENET1_MDIO__GPIO4_IO_BIT1				0x31e>;
 	};
 
 	pinctrl_lpi2c3: lpi2c3grp {
@@ -1138,6 +1152,15 @@
 			   <IMX95_PAD_GPIO_IO31__LPI2C4_SCL				0x40000b9e>;
 	};
 
+	pinctrl_lpspi4: lpspi4grp {
+		fsl,pins = <IMX95_PAD_GPIO_IO34__LPSPI4_PCS0				0x3fe>,
+			   <IMX95_PAD_GPIO_IO33__LPSPI4_PCS1				0x3fe>,
+			   <IMX95_PAD_GPIO_IO16__LPSPI4_PCS2				0x3fe>,
+			   <IMX95_PAD_GPIO_IO19__LPSPI4_SIN				0x3fe>,
+			   <IMX95_PAD_GPIO_IO36__LPSPI4_SOUT				0x3fe>,
+			   <IMX95_PAD_GPIO_IO37__LPSPI4_SCK				0x3fe>;
+	};
+
 	pinctrl_pcie0: pcie0grp {
 		fsl,pins = <IMX95_PAD_GPIO_IO32__HSIOMIX_TOP_PCIE1_CLKREQ_B		0x40000b1e>;
 	};
@@ -1146,23 +1169,31 @@
 		fsl,pins = <IMX95_PAD_GPIO_IO35__HSIOMIX_TOP_PCIE2_CLKREQ_B		0x40000b1e>;
 	};
 
+	pinctrl_ptn5110_usb: ptn5110-usbgrp {
+		fsl,pins = <IMX95_PAD_ENET2_RD1__GPIO4_IO_BIT25				0x31e>;
+	};
+
+	pinctrl_reg_usdhc2_vmmc: regusdhc2vmmcgrp {
+		fsl,pins = <IMX95_PAD_SD2_RESET_B__GPIO3_IO_BIT7			0x31e>;
+	};
+
 	pinctrl_uart1: uart1grp {
 		fsl,pins = <IMX95_PAD_UART1_RXD__AONMIX_TOP_LPUART1_RX			0x31e>,
 			   <IMX95_PAD_UART1_TXD__AONMIX_TOP_LPUART1_TX			0x31e>;
 	};
 
-	pinctrl_usdhc1: usdhc1grp {
-		fsl,pins = <IMX95_PAD_SD1_CLK__USDHC1_CLK				0x158e>,
-			   <IMX95_PAD_SD1_CMD__USDHC1_CMD				0x138e>,
-			   <IMX95_PAD_SD1_DATA0__USDHC1_DATA0				0x138e>,
-			   <IMX95_PAD_SD1_DATA1__USDHC1_DATA1				0x138e>,
-			   <IMX95_PAD_SD1_DATA2__USDHC1_DATA2				0x138e>,
-			   <IMX95_PAD_SD1_DATA3__USDHC1_DATA3				0x138e>,
-			   <IMX95_PAD_SD1_DATA4__USDHC1_DATA4				0x138e>,
-			   <IMX95_PAD_SD1_DATA5__USDHC1_DATA5				0x138e>,
-			   <IMX95_PAD_SD1_DATA6__USDHC1_DATA6				0x138e>,
-			   <IMX95_PAD_SD1_DATA7__USDHC1_DATA7				0x138e>,
-			   <IMX95_PAD_SD1_STROBE__USDHC1_STROBE				0x158e>;
+	pinctrl_uart4: uart4grp {
+		fsl,pins = <IMX95_PAD_ENET2_TD0__LPUART4_TX				0x31e>,
+			   <IMX95_PAD_ENET2_RD0__LPUART4_RX				0x31e>,
+			   <IMX95_PAD_ENET2_TD1__LPUART4_RTS_B				0x31e>,
+			   <IMX95_PAD_ENET2_RD2__LPUART4_CTS_B				0x31e>;
+	};
+
+	pinctrl_uart7: uart7grp {
+		fsl,pins = <IMX95_PAD_GPIO_IO08__LPUART7_TX				0x31e>,
+			   <IMX95_PAD_GPIO_IO09__LPUART7_RX				0x31e>,
+			   <IMX95_PAD_GPIO_IO11__LPUART7_RTS_B				0x31e>,
+			   <IMX95_PAD_GPIO_IO10__LPUART7_CTS_B				0x31e>;
 	};
 
 	pinctrl_usdhc1_100mhz: usdhc1-100mhzgrp {
@@ -1193,22 +1224,18 @@
 			   <IMX95_PAD_SD1_STROBE__USDHC1_STROBE				0x15fe>;
 	};
 
-	pinctrl_reg_usdhc2_vmmc: regusdhc2vmmcgrp {
-		fsl,pins = <IMX95_PAD_SD2_RESET_B__GPIO3_IO_BIT7			0x31e>;
-	};
-
-	pinctrl_usdhc2_gpio: usdhc2gpiogrp {
-		fsl,pins = <IMX95_PAD_SD2_CD_B__GPIO3_IO_BIT0				0x31e>;
-	};
-
-	pinctrl_usdhc2: usdhc2grp {
-		fsl,pins = <IMX95_PAD_SD2_CLK__USDHC2_CLK				0x158e>,
-			   <IMX95_PAD_SD2_CMD__USDHC2_CMD				0x138e>,
-			   <IMX95_PAD_SD2_DATA0__USDHC2_DATA0				0x138e>,
-			   <IMX95_PAD_SD2_DATA1__USDHC2_DATA1				0x138e>,
-			   <IMX95_PAD_SD2_DATA2__USDHC2_DATA2				0x138e>,
-			   <IMX95_PAD_SD2_DATA3__USDHC2_DATA3				0x138e>,
-			   <IMX95_PAD_SD2_VSELECT__USDHC2_VSELECT			0x51e>;
+	pinctrl_usdhc1: usdhc1grp {
+		fsl,pins = <IMX95_PAD_SD1_CLK__USDHC1_CLK				0x158e>,
+			   <IMX95_PAD_SD1_CMD__USDHC1_CMD				0x138e>,
+			   <IMX95_PAD_SD1_DATA0__USDHC1_DATA0				0x138e>,
+			   <IMX95_PAD_SD1_DATA1__USDHC1_DATA1				0x138e>,
+			   <IMX95_PAD_SD1_DATA2__USDHC1_DATA2				0x138e>,
+			   <IMX95_PAD_SD1_DATA3__USDHC1_DATA3				0x138e>,
+			   <IMX95_PAD_SD1_DATA4__USDHC1_DATA4				0x138e>,
+			   <IMX95_PAD_SD1_DATA5__USDHC1_DATA5				0x138e>,
+			   <IMX95_PAD_SD1_DATA6__USDHC1_DATA6				0x138e>,
+			   <IMX95_PAD_SD1_DATA7__USDHC1_DATA7				0x138e>,
+			   <IMX95_PAD_SD1_STROBE__USDHC1_STROBE				0x158e>;
 	};
 
 	pinctrl_usdhc2_100mhz: usdhc2-100mhzgrp {
@@ -1222,6 +1249,20 @@
 	};
 
 	pinctrl_usdhc2_200mhz: usdhc2-200mhzgrp {
+		fsl,pins = <IMX95_PAD_SD2_CLK__USDHC2_CLK				0x158e>,
+			   <IMX95_PAD_SD2_CMD__USDHC2_CMD				0x138e>,
+			   <IMX95_PAD_SD2_DATA0__USDHC2_DATA0				0x138e>,
+			   <IMX95_PAD_SD2_DATA1__USDHC2_DATA1				0x138e>,
+			   <IMX95_PAD_SD2_DATA2__USDHC2_DATA2				0x138e>,
+			   <IMX95_PAD_SD2_DATA3__USDHC2_DATA3				0x138e>,
+			   <IMX95_PAD_SD2_VSELECT__USDHC2_VSELECT			0x51e>;
+	};
+
+	pinctrl_usdhc2_gpio: usdhc2gpiogrp {
+		fsl,pins = <IMX95_PAD_SD2_CD_B__GPIO3_IO_BIT0				0x31e>;
+	};
+
+	pinctrl_usdhc2: usdhc2grp {
 		fsl,pins = <IMX95_PAD_SD2_CLK__USDHC2_CLK				0x158e>,
 			   <IMX95_PAD_SD2_CMD__USDHC2_CMD				0x138e>,
 			   <IMX95_PAD_SD2_DATA0__USDHC2_DATA0				0x138e>,
@@ -1248,51 +1289,27 @@
 			   <IMX95_PAD_SD3_DATA2__USDHC3_DATA2				0x138e>,
 			   <IMX95_PAD_SD3_DATA3__USDHC3_DATA3				0x138e>;
 	};
-
-	pinctrl_i3c2: i3c2grp {
-		fsl,pins = <IMX95_PAD_ENET1_MDC__I3C2_SCL				0x40001106>,
-			   <IMX95_PAD_ENET1_MDIO__I3C2_SDA				0x40001106>;
-	};
-
-	pinctrl_i3c2_sleep: i3c2sleepgrp {
-		fsl,pins = <IMX95_PAD_ENET1_MDC__GPIO4_IO_BIT0				0x31e>,
-			   <IMX95_PAD_ENET1_MDIO__GPIO4_IO_BIT1				0x31e>;
-	};
-
-	pinctrl_uart4: uart4grp {
-		fsl,pins = <IMX95_PAD_ENET2_TD0__LPUART4_TX				0x31e>,
-			   <IMX95_PAD_ENET2_RD0__LPUART4_RX				0x31e>,
-			   <IMX95_PAD_ENET2_TD1__LPUART4_RTS_B				0x31e>,
-			   <IMX95_PAD_ENET2_RD2__LPUART4_CTS_B				0x31e>;
-	};
-
-	pinctrl_uart7: uart7grp {
-		fsl,pins = <IMX95_PAD_GPIO_IO08__LPUART7_TX				0x31e>,
-			   <IMX95_PAD_GPIO_IO09__LPUART7_RX				0x31e>,
-			   <IMX95_PAD_GPIO_IO11__LPUART7_RTS_B				0x31e>,
-			   <IMX95_PAD_GPIO_IO10__LPUART7_CTS_B				0x31e>;
-	};
-
-	pinctrl_lpspi4: lpspi4grp {
-		fsl,pins = <IMX95_PAD_GPIO_IO34__LPSPI4_PCS0				0x3fe>,
-			   <IMX95_PAD_GPIO_IO33__LPSPI4_PCS1				0x3fe>,
-			   <IMX95_PAD_GPIO_IO16__LPSPI4_PCS2				0x3fe>,
-			   <IMX95_PAD_GPIO_IO19__LPSPI4_SIN				0x3fe>,
-			   <IMX95_PAD_GPIO_IO36__LPSPI4_SOUT				0x3fe>,
-			   <IMX95_PAD_GPIO_IO37__LPSPI4_SCK				0x3fe>;
-	};
-
-	pinctrl_i2c3_ioexp21: i2c3-ioexp21grp {
-		fsl,pins = <IMX95_PAD_ENET2_RD3__GPIO4_IO_BIT27				0x31e>;
-	};
-
-	pinctrl_ptn5110_usb: ptn5110-usbgrp {
-		fsl,pins = <IMX95_PAD_ENET2_RD1__GPIO4_IO_BIT25				0x31e>;
-	};
 };
 
 &thermal_zones {
 	a55-thermal {
+		cooling-maps {
+			map1 {
+				cooling-device = <&fan0 0 1>;
+				trip = <&atrip2>;
+			};
+
+			map2 {
+				cooling-device = <&fan0 1 2>;
+				trip = <&atrip3>;
+			};
+
+			map3 {
+				cooling-device = <&fan0 2 3>;
+				trip = <&atrip4>;
+			};
+		};
+
 		trips {
 			atrip2: trip2 {
 				hysteresis = <2000>;
@@ -1310,23 +1327,6 @@
 				hysteresis = <2000>;
 				temperature = <75000>;
 				type = "active";
-			};
-		};
-
-		cooling-maps {
-			map1 {
-				cooling-device = <&fan0 0 1>;
-				trip = <&atrip2>;
-			};
-
-			map2 {
-				cooling-device = <&fan0 1 2>;
-				trip = <&atrip3>;
-			};
-
-			map3 {
-				cooling-device = <&fan0 2 3>;
-				trip = <&atrip4>;
 			};
 		};
 	};
