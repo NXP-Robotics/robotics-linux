@@ -248,6 +248,7 @@
 		fsl,cpu-id = <1>;
 		fsl,lmm-id = <1>;
 		fsl,startup-delay-ms = <50>;
+
 		status = "okay";
 	};
 
@@ -290,6 +291,7 @@
 
 &adc1 {
 	vref-supply = <&reg_vref_1v8>;
+
 	status = "disabled";
 };
 
@@ -297,6 +299,7 @@
 	phy-mode = "rgmii-id";
 	pinctrl-0 = <&pinctrl_enetc1>;
 	pinctrl-names = "default";
+
 	status = "disabled";
 
 	fixed-link {
@@ -307,6 +310,7 @@
 
 &enetc_port2 {
 	phy-mode = "2500base-x";
+
 	status = "disabled";
 
 	fixed-link {
@@ -336,6 +340,7 @@
 	pinctrl-0 = <&pinctrl_flexcan1>;
 	pinctrl-names = "default";
 	xceiver-supply = <&reg_can1_stby>;
+
 	status = "okay";
 };
 
@@ -350,6 +355,7 @@
 &flexspi1 {
 	pinctrl-0 = <&pinctrl_flexspi1>;
 	pinctrl-names = "default";
+
 	status = "disabled";
 
 	/* TODO co-existence with M7/M33 if even possible */
@@ -373,6 +379,7 @@
 	pinctrl-names = "default", "sleep";
 	#address-cells = <1>;
 	#size-cells = <0>;
+
 	status = "okay";
 
 	i2c3_ioexp21: i2c3-gpio@21 {
@@ -413,6 +420,7 @@
 		reg = <0x23>;
 		#gpio-cells = <2>;
 		gpio-controller;
+
 		status = "okay";
 
 		m2_keyb_fcpo_b: m2-keyb-fcpo-b {
@@ -596,6 +604,7 @@
 
 				port@1 {
 					reg = <1>;
+
 					typec_con_ss2: endpoint {
 						remote-endpoint = <&usb2_data_ss>;
 					};
@@ -612,6 +621,7 @@
 	pinctrl-names = "default", "sleep";
 	#address-cells = <1>;
 	#size-cells = <0>;
+
 	status = "okay";
 
 	i2c4_ioexp20: i2c4-gpio@20 {
@@ -682,6 +692,7 @@
 	pinctrl-0 = <&pinctrl_i3c2>;
 	pinctrl-1 = <&pinctrl_i3c2_sleep>;
 	pinctrl-names = "default", "sleep";
+
 	status = "okay";
 
 	p3h_hub: hub@70,236153000c2 {
@@ -793,6 +804,7 @@
 	pinctrl-names = "default";
 	/delete-property/ dmas;
 	/delete-property/ dma-names;
+
 	status = "okay";
 };
 
@@ -801,6 +813,7 @@
 	pinctrl-0 = <&pinctrl_uart7>;
 	pinctrl-names = "default";
 	uart-has-rtscts;
+
 	status = "okay";
 };
 
@@ -809,6 +822,7 @@
 	pinctrl-0 = <&pinctrl_uart4>;
 	pinctrl-names = "default";
 	uart-has-rtscts;
+
 	status = "okay";
 
 	bluetooth {
@@ -821,6 +835,7 @@
 	pinctrl-0 = <&pinctrl_lpspi4>;
 	pinctrl-names = "default";
 	fsl,spi-num-chipselects = <3>;
+
 	status = "okay";
 
 	spidev0: spi@0 { //TODO triradio
@@ -849,6 +864,7 @@
 &netc_emdio {
 	pinctrl-0 = <&pinctrl_emdio>;
 	pinctrl-names = "default";
+
 	status = "okay";
 
 	ethphy0: ethernet-phy@1 {
@@ -867,6 +883,7 @@
 	phy-mode = "rgmii-id";
 	pinctrl-0 = <&pinctrl_enetc0>;
 	pinctrl-names = "default";
+
 	status = "okay";
 };
 
@@ -884,6 +901,7 @@
 	reset-gpio = <&i2c3_ioexp23 1 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
 	vpcie-supply = <&reg_pcie0>;
 	fsl,refclk-pad-mode = <IMX8_PCIE_REFCLK_PAD_OUTPUT>;
+
 	status = "okay";
 };
 
@@ -891,6 +909,7 @@
 	pinctrl-0 = <&pinctrl_pcie0>;
 	pinctrl-names = "default";
 	vpcie-supply = <&reg_pcie0>;
+
 	status = "disabled";
 };
 
@@ -900,6 +919,7 @@
 	reset-gpio = <&i2c3_ioexp23 3 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
 	vpcie-supply = <&reg_pcie1>;
 	fsl,refclk-pad-mode = <IMX8_PCIE_REFCLK_PAD_OUTPUT>;
+
 	status = "okay";
 };
 
@@ -908,6 +928,7 @@
 	pinctrl-names = "default";
 	vpcie-supply = <&reg_pcie1>;
 	fsl,refclk-pad-mode = <IMX8_PCIE_REFCLK_PAD_OUTPUT>;
+
 	status = "disabled";
 };
 
@@ -929,6 +950,7 @@
 &usb2 {
 	disable-over-current;
 	dr_mode = "host";
+
 	status = "okay";
 
 	port {
@@ -952,6 +974,7 @@
 	usb-role-switch;
 	snps,dis-u1-entry-quirk;
 	snps,dis-u2-entry-quirk;
+
 	status = "okay";
 
 	port {
@@ -968,6 +991,7 @@
 	fsl,phy-tx-preemp-amp-tune-microamp = <600>;
 	fsl,phy-tx-vboost-level-microvolt = <1156>;
 	fsl,phy-tx-vref-tune-percent = <100>;
+
 	status = "okay";
 
 	port {
@@ -987,6 +1011,7 @@
 	pinctrl-2 = <&pinctrl_usdhc1_200mhz>;
 	pinctrl-3 = <&pinctrl_usdhc1>;
 	pinctrl-names = "default", "state_100mhz", "state_200mhz", "sleep";
+
 	status = "okay";
 };
 
@@ -1000,6 +1025,7 @@
 	pinctrl-names = "default", "state_100mhz", "state_200mhz", "sleep";
 	vmmc-supply = <&reg_usdhc2_vmmc>;
 	fsl,cd-gpio-wakeup-disable;
+
 	status = "okay";
 };
 
@@ -1014,6 +1040,7 @@
 	pinctrl-3 = <&pinctrl_usdhc3>;
 	pinctrl-names = "default", "state_100mhz", "state_200mhz", "sleep";
 	vmmc-supply = <&reg_usdhc3_vmmc>;
+
 	status = "okay";
 };
 
@@ -1027,6 +1054,7 @@
 
 &wdog3 {
 	fsl,ext-reset-output;
+
 	status = "okay";
 };
 
