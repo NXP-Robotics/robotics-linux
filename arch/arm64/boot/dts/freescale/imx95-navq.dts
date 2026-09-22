@@ -64,12 +64,12 @@
 			linux,cma-default;
 		};
 
-		vpu_boot: vpu_boot@a0000000 {
+		vpu_boot: vpu-boot@a0000000 {
 			reg = <0 0xa0000000 0 0x100000>;
 			no-map;
 		};
 
-		mali_protected: mali_protected {
+		mali_protected: mali-protected {
 			reg = <0 0xa0100000 0 0x1000000>;
 			no-map;
 		};
@@ -507,7 +507,7 @@
 			output-low;
 		};
 
-		iw612_ind_rst_15_4: iw612-ind-rst-15_4 {
+		iw612_ind_rst_15_4: iw612-ind-rst-15-4 {
 			gpio-hog;
 			gpios = <19 GPIO_ACTIVE_HIGH>;
 			output-low;
@@ -539,7 +539,7 @@
 		};
 	};
 
-	ptn5110_usb3: tcpc_usb3@50 {
+	ptn5110_usb3: tcpc-usb3@50 {
 		compatible = "nxp,ptn5110", "tcpci";
 		reg = <0x50>;
 		interrupt-parent = <&gpio4>;
@@ -580,7 +580,7 @@
 		};
 	};
 
-	ptn5110_usb2: tcpc_usb2@51 {
+	ptn5110_usb2: tcpc-usb2@51 {
 		compatible = "nxp,ptn5110", "tcpci";
 		reg = <0x51>;
 		interrupt-parent = <&gpio4>;
@@ -1282,11 +1282,11 @@
 			   <IMX95_PAD_GPIO_IO37__LPSPI4_SCK				0x3fe>;
 	};
 
-	pinctrl_i2c3_ioexp21: i2c3_ioexp21grp {
+	pinctrl_i2c3_ioexp21: i2c3-ioexp21grp {
 		fsl,pins = <IMX95_PAD_ENET2_RD3__GPIO4_IO_BIT27				0x31e>;
 	};
 
-	pinctrl_ptn5110_usb: ptn5110_usbgrp {
+	pinctrl_ptn5110_usb: ptn5110-usbgrp {
 		fsl,pins = <IMX95_PAD_ENET2_RD1__GPIO4_IO_BIT25				0x31e>;
 	};
 };
