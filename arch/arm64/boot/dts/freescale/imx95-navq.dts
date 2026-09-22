@@ -406,12 +406,6 @@
 			input;
 		};
 
-		// rtl8211_phyrst_b: rtl8211-pme-int-b {
-		// 	gpio-hog;
-		// 	gpios = <1 (GPIO_ACTIVE_LOW  | GPIO_OPEN_DRAIN)>;
-		// 	output-low;
-		// };
-
 		/* eth_wake_int can be used for both these SJA1110 i/o depending on R552 and R580:
 		 *	- WAKE_IN_OUT (wakeup)
 		 *	- INT_N (interrupt)
@@ -422,12 +416,6 @@
 			gpios = <2 (GPIO_ACTIVE_LOW)>;
 			input;
 		};
-
-		// io_wake_int: io-wake-int {
-		// 	gpio-hog;
-		// 	gpios = <4 (GPIO_ACTIVE_LOW)>;
-		// 	input;
-		// };
 	};
 
 	i2c3_ioexp23: i2c3-gpio@23 {
@@ -436,30 +424,6 @@
 		gpio-controller;
 		#gpio-cells = <2>;
 		status = "okay";
-
-		// m2_keym_pwren_b: m2-keym-pwren-b {
-		// 	gpio-hog;
-		// 	gpios = <0 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
-		// 	output-high;
-		// };
-
-		// m2_keym_perst_b: m2-keym-perst-b {
-		// 	gpio-hog;
-		// 	gpios = <1 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
-		// 	output-low;
-		// };
-
-		// m2_keyb_pwren_b: m2-keyb-pwren-b {
-		// 	gpio-hog;
-		// 	gpios = <2 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
-		// 	output-high;
-		// };
-
-		// m2_keyb_perst_b: m2-keyb-perst-b {
-		// 	gpio-hog;
-		// 	gpios = <3 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
-		// 	output-low;
-		// };
 
 		m2_keyb_fcpo_b: m2-keyb-fcpo-b {
 			gpio-hog;
@@ -532,12 +496,6 @@
 			gpios = <15 GPIO_ACTIVE_LOW>;
 			input;
 		};
-
-		// iw612_pd_b: iw612-pd-b {
-		// 	gpio-hog;
-		// 	gpios = <16 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
-		// 	output-low;
-		// };
 
 		iw612_ind_rst_wl: iw612-ind-rst-wl {
 			gpio-hog;
