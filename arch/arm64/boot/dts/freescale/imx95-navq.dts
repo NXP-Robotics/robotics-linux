@@ -99,8 +99,8 @@
 	};
 
 	mali_pma: protected-memory-allocator {
-		 compatible = "arm,protected-memory-allocator";
-		 memory-region = <&mali_protected>;
+		compatible = "arm,protected-memory-allocator";
+		memory-region = <&mali_protected>;
 	};
 
 	fan0: pwm-fan {
@@ -260,10 +260,10 @@
 			no-map;
 		};
 
-                uboolspl: uboolspl@88240000 {
-	                reg = <0 0x88240000 0 0x58000>;
+		uboolspl: uboolspl@88240000 {
+			reg = <0 0x88240000 0 0x58000>;
 			no-map;
-                };
+		};
 
 		m7text: m7text@90000000 {
 			reg = <0 0x90000000 0 0x400000>;
@@ -545,7 +545,6 @@
 		interrupt-parent = <&gpio4>;
 		interrupts = <25 IRQ_TYPE_LEVEL_LOW>; // 25 = USB_PTN5110_ALERT_B (ENET2_RD1)
 		pinctrl-names = "default";
-
 
 		typec_con3: connector {
 			compatible = "usb-c-connector";
@@ -958,7 +957,6 @@
 			remote-endpoint = <&typec_con_ss2>;
 		};
 	};
-
 };
 
 &usb3 {
@@ -1059,7 +1057,6 @@
 };
 
 &scmi_iomuxc {
-
 	pinctrl_emdio: emdiogrp {
 		fsl,pins = <IMX95_PAD_ENET2_MDC__NETCMIX_TOP_NETC_MDC			0x57e>,
 			   <IMX95_PAD_ENET2_MDIO__NETCMIX_TOP_NETC_MDIO			0x97e>;
