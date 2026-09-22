@@ -694,7 +694,7 @@
 	pinctrl-names = "default", "sleep";
 	status = "okay";
 
-    p3h_hub: hub@70,236153000c2 {
+	p3h_hub: hub@70,236153000c2 {
 		compatible = "nxp,p3h2840";
 		reg = <0x70 0x236 0x3000c2>;
 		#address-cells = <1>;
@@ -748,7 +748,7 @@
 			reg = <0x0>;
 			#address-cells = <1>;
 			#size-cells = <0>;
-            nxp,pullup-enable;
+			nxp,pullup-enable;
 		};
 
 		/*
@@ -760,28 +760,28 @@
 			reg = <0x1>;
 			#address-cells = <1>;
 			#size-cells = <0>;
-            nxp,pullup-enable;
+			nxp,pullup-enable;
 		};
 
 		p3h_gpio: gpio@2 {
 			reg = <0x2>;
 			#address-cells = <1>;
 			#size-cells = <0>;
-            nxp,pullup-enable;
+			nxp,pullup-enable;
 		};
 
 		p3h_m2_bus: smbus@3 {
 			reg = <0x3>;
 			#address-cells = <1>;
 			#size-cells = <0>;
-            nxp,pullup-enable;
+			nxp,pullup-enable;
 		};
 
 		p3h_i3c2c: smbus@4 {
 			reg = <0x4>;
 			#address-cells = <1>;
 			#size-cells = <0>;
-            nxp,pullup-enable;
+			nxp,pullup-enable;
 			clock-frequency = <100000>;
 		};
 
@@ -789,7 +789,7 @@
 			reg = <0x5>;
 			#address-cells = <1>;
 			#size-cells = <0>;
-            nxp,pullup-enable;
+			nxp,pullup-enable;
 		};
 
 		p3h_cam1_io: gpio@6 {
