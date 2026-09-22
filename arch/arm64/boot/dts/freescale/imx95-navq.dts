@@ -47,21 +47,21 @@
 	fan0: pwm-fan {
 		compatible = "pwm-fan";
 		#cooling-cells = <2>;
-		pwms = <&tpm6 2 4000000 PWM_POLARITY_INVERTED>;
 		cooling-levels = <64 128 192 255>;
+		pwms = <&tpm6 2 4000000 PWM_POLARITY_INVERTED>;
 	};
 
 	reserved-memory {
+		ranges;
 		#address-cells = <2>;
 		#size-cells = <2>;
-		ranges;
 
 		linux_cma: linux,cma {
 			compatible = "shared-dma-pool";
 			alloc-ranges = <0 0x80000000 0 0x7f000000>;
+			reusable;
 			size = <0 0x3c000000>;
 			linux,cma-default;
-			reusable;
 		};
 
 		vpu_boot: vpu_boot@a0000000 {
@@ -138,95 +138,95 @@
 
 	reg_usdhc2_vmmc: regulator-usdhc2 {
 		compatible = "regulator-fixed";
-		pinctrl-names = "default";
-		pinctrl-0 = <&pinctrl_reg_usdhc2_vmmc>;
-		regulator-name = "VDD_SD2_3V3";
-		regulator-min-microvolt = <3300000>;
-		regulator-max-microvolt = <3300000>;
-		gpio = <&gpio3 7 GPIO_ACTIVE_HIGH>;
 		enable-active-high;
+		gpio = <&gpio3 7 GPIO_ACTIVE_HIGH>;
 		off-on-delay-us = <12000>;
+		pinctrl-0 = <&pinctrl_reg_usdhc2_vmmc>;
+		pinctrl-names = "default";
+		regulator-max-microvolt = <3300000>;
+		regulator-min-microvolt = <3300000>;
+		regulator-name = "VDD_SD2_3V3";
 	};
 
 	reg_usdhc3_vmmc: regulator-usdhc3 {
 		compatible = "regulator-fixed";
-		regulator-name = "vmmcusdhc3_fixed";
-		regulator-min-microvolt = <3300000>;
 		regulator-max-microvolt = <3300000>;
+		regulator-min-microvolt = <3300000>;
+		regulator-name = "vmmcusdhc3_fixed";
 	};
 
 	reg_vref_1v8: regulator-adc-vref {
 		compatible = "regulator-fixed";
-		regulator-name = "vref_1v8";
-		regulator-min-microvolt = <1800000>;
 		regulator-max-microvolt = <1800000>;
+		regulator-min-microvolt = <1800000>;
+		regulator-name = "vref_1v8";
 	};
 
 	reg_can1_stby: regulator-can1-stby {
 		compatible = "regulator-fixed";
-		regulator-name = "can1-stby";
-		regulator-min-microvolt = <3300000>;
-		regulator-max-microvolt = <3300000>;
-		gpio = <&i2c4_ioexp20 1 GPIO_ACTIVE_HIGH>;
 		enable-active-high;
+		gpio = <&i2c4_ioexp20 1 GPIO_ACTIVE_HIGH>;
+		regulator-max-microvolt = <3300000>;
+		regulator-min-microvolt = <3300000>;
+		regulator-name = "can1-stby";
 		vin-supply = <&reg_can1_en>;
 	};
 
 	reg_can1_en: regulator-can1-en {
 		compatible = "regulator-fixed";
-		regulator-name = "can1-en";
-		regulator-min-microvolt = <3300000>;
-		regulator-max-microvolt = <3300000>;
-		gpio = <&i2c4_ioexp20 0 GPIO_ACTIVE_HIGH>;
 		enable-active-high;
+		gpio = <&i2c4_ioexp20 0 GPIO_ACTIVE_HIGH>;
+		regulator-max-microvolt = <3300000>;
+		regulator-min-microvolt = <3300000>;
+		regulator-name = "can1-en";
 	};
 
 	usdhc3_pwrseq: usdhc3-pwrseq {
 		compatible = "mmc-pwrseq-simple";
-		reset-gpios = <&i2c3_ioexp23 16 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
 		post-power-on-delay-ms = <200>;
+		reset-gpios = <&i2c3_ioexp23 16 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
 	};
 
 	reg_pcie0: regulator-pcie0 {
 		compatible = "regulator-fixed";
-		regulator-name = "M2_KEYM_PWREN_B";
-		regulator-min-microvolt = <3300000>;
-		regulator-max-microvolt = <3300000>;
-		gpio = <&i2c3_ioexp23 0 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
 		enable-active-low;
+		gpio = <&i2c3_ioexp23 0 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
 		regulator-always-on;
+		regulator-max-microvolt = <3300000>;
+		regulator-min-microvolt = <3300000>;
+		regulator-name = "M2_KEYM_PWREN_B";
 	};
 
 	reg_pcie1: regulator-pcie1 {
 		compatible = "regulator-fixed";
-		regulator-name = "M2_KEYB_PWREN_B";
-		regulator-min-microvolt = <3300000>;
-		regulator-max-microvolt = <3300000>;
-		gpio = <&i2c3_ioexp23 2 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
 		enable-active-low;
+		gpio = <&i2c3_ioexp23 2 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
 		off-on-delay-us = <100000>;
+		regulator-max-microvolt = <3300000>;
+		regulator-min-microvolt = <3300000>;
+		regulator-name = "M2_KEYB_PWREN_B";
 		startup-delay-us = <500000>;
 	};
 
 	reg_vana: regulator-2p8v {
 		compatible = "regulator-fixed";
-		regulator-name = "2P8V";
-		regulator-min-microvolt = <2800000>;
 		regulator-max-microvolt = <2800000>;
+		regulator-min-microvolt = <2800000>;
+		regulator-name = "2P8V";
 	};
 
 	reg_vddl: regulator-1p2v {
 		compatible = "regulator-fixed";
-		regulator-name = "1P2V";
-		regulator-min-microvolt = <1200000>;
 		regulator-max-microvolt = <1200000>;
+		regulator-min-microvolt = <1200000>;
+		regulator-name = "1P2V";
 	};
 
 	reg_cam: regulator-cam {
 		compatible = "regulator-fixed";
-		regulator-name = "reg_cam";
-		regulator-min-microvolt = <1800000>;
 		regulator-max-microvolt = <1800000>;
+		regulator-min-microvolt = <1800000>;
+		regulator-name = "reg_cam";
 	};
 
 	cam24m: cam24m {
@@ -260,29 +260,29 @@
 		compatible = "gpio-leds";
 
 		led-red {
-			label = "red:status";
-			gpios = <&i2c4_ioexp20 11 GPIO_ACTIVE_HIGH>;
 			default-state = "off";
+			gpios = <&i2c4_ioexp20 11 GPIO_ACTIVE_HIGH>;
+			label = "red:status";
 			linux,default-trigger = "panic";
 		};
 
 		led-green {
-			label = "green:status";
-			gpios = <&i2c4_ioexp20 12 GPIO_ACTIVE_HIGH>;
 			default-state = "off";
+			gpios = <&i2c4_ioexp20 12 GPIO_ACTIVE_HIGH>;
+			label = "green:status";
 		};
 
 		led-blue {
-			label = "blue:status";
-			gpios = <&i2c4_ioexp20 13 GPIO_ACTIVE_HIGH>;
 			default-state = "off";
+			gpios = <&i2c4_ioexp20 13 GPIO_ACTIVE_HIGH>;
+			label = "blue:status";
 			linux,default-trigger = "heartbeat";
 		};
 
 		sw-led {
-			label = "sw:status";
-			gpios = <&i2c4_ioexp20 14 GPIO_ACTIVE_HIGH>;
 			default-state = "off";
+			gpios = <&i2c4_ioexp20 14 GPIO_ACTIVE_HIGH>;
+			label = "sw:status";
 			linux,default-trigger = "timer";
 		};
 	};
@@ -294,14 +294,14 @@
 };
 
 &enetc_port1 {
-	pinctrl-names = "default";
-	pinctrl-0 = <&pinctrl_enetc1>;
 	phy-mode = "rgmii-id";
+	pinctrl-0 = <&pinctrl_enetc1>;
+	pinctrl-names = "default";
 	status = "disabled";
 
 	fixed-link {
-		speed = <1000>;
 		full-duplex;
+		speed = <1000>;
 	};
 };
 
@@ -310,8 +310,8 @@
 	status = "disabled";
 
 	fixed-link {
-		speed = <2500>;
 		full-duplex;
+		speed = <2500>;
 	};
 };
 
@@ -333,8 +333,8 @@
 };
 
 &flexcan1 {
-	pinctrl-names = "default";
 	pinctrl-0 = <&pinctrl_flexcan1>;
+	pinctrl-names = "default";
 	xceiver-supply = <&reg_can1_stby>;
 	status = "okay";
 };
@@ -348,8 +348,8 @@
 };
 
 &flexspi1 {
-	pinctrl-names = "default";
 	pinctrl-0 = <&pinctrl_flexspi1>;
+	pinctrl-names = "default";
 	status = "disabled";
 
 	/* TODO co-existence with M7/M33 if even possible */
@@ -357,38 +357,36 @@
 	mt35xu01gbba: flash@0 {
 		compatible = "jedec,spi-nor";
 		reg = <0>;
-		pinctrl-names = "default";
 		pinctrl-0 = <&pinctrl_flexspi1_reset>;
+		pinctrl-names = "default";
 		reset-gpios = <&gpio5 11 GPIO_ACTIVE_LOW>;
-		#address-cells = <1>;
-		#size-cells = <1>;
 		spi-max-frequency = <200000000>;
-		spi-tx-bus-width = <8>;
 		spi-rx-bus-width = <8>;
+		spi-tx-bus-width = <8>;
 	};
 };
 
 &lpi2c3 {
-	#address-cells = <1>;
-	#size-cells = <0>;
 	clock-frequency = <400000>;
-	pinctrl-names = "default", "sleep";
 	pinctrl-0 = <&pinctrl_lpi2c3>;
 	pinctrl-1 = <&pinctrl_lpi2c3>;
+	pinctrl-names = "default", "sleep";
+	#address-cells = <1>;
+	#size-cells = <0>;
 	status = "okay";
 
 	i2c3_ioexp21: i2c3-gpio@21 {
 		compatible = "nxp,pcal6408";
 		reg = <0x21>;
-		gpio-controller;
 		#gpio-cells = <2>;
+		gpio-controller;
 
-		pinctrl-names = "default";
-		pinctrl-0 = <&pinctrl_i2c3_ioexp21>;
-		interrupt-controller;
 		#interrupt-cells = <2>;
+		interrupt-controller;
 		interrupt-parent = <&gpio4>;
 		interrupts = <27 IRQ_TYPE_LEVEL_LOW>;
+		pinctrl-0 = <&pinctrl_i2c3_ioexp21>;
+		pinctrl-names = "default";
 
 		status = "okay";
 
@@ -413,8 +411,8 @@
 	i2c3_ioexp23: i2c3-gpio@23 {
 		compatible = "nxp,pcal6524";
 		reg = <0x23>;
-		gpio-controller;
 		#gpio-cells = <2>;
+		gpio-controller;
 		status = "okay";
 
 		m2_keyb_fcpo_b: m2-keyb-fcpo-b {
@@ -536,20 +534,20 @@
 	ptn5110_usb3: tcpc_usb3@50 {
 		compatible = "nxp,ptn5110", "tcpci";
 		reg = <0x50>;
-		pinctrl-names = "default";
 		interrupt-parent = <&gpio4>;
 		interrupts = <25 IRQ_TYPE_LEVEL_LOW>; // 25 = USB_PTN5110_ALERT_B (ENET2_RD1)
+		pinctrl-names = "default";
 
 
 		typec_con3: connector {
 			compatible = "usb-c-connector";
-			label = "USB1 3.0 Type C";
-			power-role = "source";
 			data-role = "dual";
-			try-power-role = "source";
-			source-pdos = <PDO_FIXED(5000, 3000, PDO_FIXED_USB_COMM)>;
+			label = "USB1 3.0 Type C";
 			op-sink-microwatt = <0>;
+			power-role = "source";
 			self-powered;
+			source-pdos = <PDO_FIXED(5000, 3000, PDO_FIXED_USB_COMM)>;
+			try-power-role = "source";
 
 			ports {
 				#address-cells = <1>;
@@ -577,20 +575,20 @@
 	ptn5110_usb2: tcpc_usb2@51 {
 		compatible = "nxp,ptn5110", "tcpci";
 		reg = <0x51>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&pinctrl_ptn5110_usb>;
 		interrupt-parent = <&gpio4>;
 		interrupts = <25 IRQ_TYPE_LEVEL_LOW>; // 25 = USB_PTN5110_ALERT_B (ENET2_RD1)
+		pinctrl-0 = <&pinctrl_ptn5110_usb>;
+		pinctrl-names = "default";
 
 		typec_con2: connector {
 			compatible = "usb-c-connector";
-			label = "USB2 2.0 Type C";
-			power-role = "source";
 			data-role = "dual";
-			try-power-role = "source";
-			source-pdos = <PDO_FIXED(5000, 3000, PDO_FIXED_USB_COMM)>;
+			label = "USB2 2.0 Type C";
 			op-sink-microwatt = <0>;
+			power-role = "source";
 			self-powered;
+			source-pdos = <PDO_FIXED(5000, 3000, PDO_FIXED_USB_COMM)>;
+			try-power-role = "source";
 
 			ports {
 				#address-cells = <1>;
@@ -608,22 +606,22 @@
 };
 
 &lpi2c4 {
-	#address-cells = <1>;
-	#size-cells = <0>;
 	clock-frequency = <400000>;
-	pinctrl-names = "default", "sleep";
 	pinctrl-0 = <&pinctrl_lpi2c4>;
 	pinctrl-1 = <&pinctrl_lpi2c4>;
+	pinctrl-names = "default", "sleep";
+	#address-cells = <1>;
+	#size-cells = <0>;
 	status = "okay";
 
 	i2c4_ioexp20: i2c4-gpio@20 {
 		compatible = "nxp,pcal6416";
 		reg = <0x20>;
-		gpio-controller;
 		#gpio-cells = <2>;
+		gpio-controller;
 
-		interrupt-controller;
 		#interrupt-cells = <2>;
+		interrupt-controller;
 		interrupt-parent = <&i2c3_ioexp21>;
 		interrupts = <4 IRQ_TYPE_EDGE_FALLING>;
 
@@ -689,8 +687,6 @@
 	p3h_hub: hub@70,236153000c2 {
 		compatible = "nxp,p3h2840";
 		reg = <0x70 0x236 0x3000c2>;
-		#address-cells = <1>;
-		#size-cells = <0>;
 		assigned-address = <0x50>;
 
 		/*
@@ -698,41 +694,42 @@
 		 * exposed through a single gpiochip on this node.
 		 * Line map: offset 0-7 = TP0-7 SCL pin, 8-15 = TP0-7 SDA pin.
 		 */
-		gpio-controller;
 		#gpio-cells = <2>;
-
-		nxp,tp0145-pullup-ohms = <1000>;
-		nxp,tp2367-pullup-ohms = <1000>;
+		gpio-controller;
+		vcc3-supply = <&reg_tpg0>;
+		vcc4-supply = <&reg_tpg1>;
+		#address-cells = <1>;
+		#size-cells = <0>;
 		nxp,cp0-io-strength-ohms = <50>;
 		nxp,cp1-io-strength-ohms = <50>;
 		nxp,tp0145-io-strength-ohms = <50>;
+		nxp,tp0145-pullup-ohms = <1000>;
 		nxp,tp2367-io-strength-ohms = <50>;
-		vcc3-supply = <&reg_tpg0>;
-		vcc4-supply = <&reg_tpg1>;
+		nxp,tp2367-pullup-ohms = <1000>;
 
 		regulators {
 			reg_cp0: ldo-cp0 {
-				regulator-name = "ldo-cp0";
-				regulator-min-microvolt = <1800000>;
 				regulator-max-microvolt = <1800000>;
+				regulator-min-microvolt = <1800000>;
+				regulator-name = "ldo-cp0";
 			};
 
 			reg_cp1: ldo-cp1 {
-				regulator-name = "ldo-cp1";
-				regulator-min-microvolt = <1800000>;
 				regulator-max-microvolt = <1800000>;
+				regulator-min-microvolt = <1800000>;
+				regulator-name = "ldo-cp1";
 			};
 
 			reg_tpg0: ldo-tpg0 {
-				regulator-name = "ldo-tpg0";
-				regulator-min-microvolt = <1800000>;
 				regulator-max-microvolt = <1800000>;
+				regulator-min-microvolt = <1800000>;
+				regulator-name = "ldo-tpg0";
 			};
 
 			reg_tpg1: ldo-tpg1 {
-				regulator-name = "ldo-tpg1";
-				regulator-min-microvolt = <1800000>;
 				regulator-max-microvolt = <1800000>;
+				regulator-min-microvolt = <1800000>;
+				regulator-name = "ldo-tpg1";
 			};
 		};
 
@@ -750,44 +747,32 @@
 		 */
 		p3h_i3c2b: smbus@1 {
 			reg = <0x1>;
-			#address-cells = <1>;
-			#size-cells = <0>;
 			nxp,pullup-enable;
 		};
 
 		p3h_gpio: gpio@2 {
 			reg = <0x2>;
-			#address-cells = <1>;
-			#size-cells = <0>;
 			nxp,pullup-enable;
 		};
 
 		p3h_m2_bus: smbus@3 {
 			reg = <0x3>;
-			#address-cells = <1>;
-			#size-cells = <0>;
 			nxp,pullup-enable;
 		};
 
 		p3h_i3c2c: smbus@4 {
 			reg = <0x4>;
-			#address-cells = <1>;
-			#size-cells = <0>;
-			nxp,pullup-enable;
 			clock-frequency = <100000>;
+			nxp,pullup-enable;
 		};
 
 		p3h_se_smbus: smbus@5 {
 			reg = <0x5>;
-			#address-cells = <1>;
-			#size-cells = <0>;
 			nxp,pullup-enable;
 		};
 
 		p3h_cam1_io: gpio@6 {
 			reg = <0x6>;
-			#address-cells = <1>;
-			#size-cells = <0>;
 			/* TP6 in GPIO mode: SCL = line 6, SDA = line 14.
 			 * Used for CAM connector 1 (port A / csi0) reset/enable.
 			 */
@@ -795,8 +780,6 @@
 
 		p3h_cam2_io: gpio@7 {
 			reg = <0x7>;
-			#address-cells = <1>;
-			#size-cells = <0>;
 			/* TP7 in GPIO mode: SCL = line 7, SDA = line 15.
 			 * Used for CAM connector 2 (port B / csi1) reset/enable.
 			 */
@@ -806,8 +789,8 @@
 
 &lpuart1 {
 	/* console */
-	pinctrl-names = "default";
 	pinctrl-0 = <&pinctrl_uart1>;
+	pinctrl-names = "default";
 	/delete-property/ dmas;
 	/delete-property/ dma-names;
 	status = "okay";
@@ -815,16 +798,16 @@
 
 &lpuart7 {
 	/* Lidar */
-	pinctrl-names = "default";
 	pinctrl-0 = <&pinctrl_uart7>;
+	pinctrl-names = "default";
 	uart-has-rtscts;
 	status = "okay";
 };
 
 &lpuart4 {
 	/* BT */
-	pinctrl-names = "default";
 	pinctrl-0 = <&pinctrl_uart4>;
+	pinctrl-names = "default";
 	uart-has-rtscts;
 	status = "okay";
 
@@ -834,15 +817,15 @@
 };
 
 &lpspi4 {
-	fsl,spi-num-chipselects = <3>;
-	pinctrl-names = "default";
-	pinctrl-0 = <&pinctrl_lpspi4>;
 	num-cs = <3>;
+	pinctrl-0 = <&pinctrl_lpspi4>;
+	pinctrl-names = "default";
+	fsl,spi-num-chipselects = <3>;
 	status = "okay";
 
 	spidev0: spi@0 { //TODO triradio
-		reg = <0>;
 		compatible = "lwn,bk4";
+		reg = <0>;
 		spi-max-frequency = <1000000>;
 	};
 };
@@ -864,26 +847,26 @@
 };
 
 &netc_emdio {
-	pinctrl-names = "default";
 	pinctrl-0 = <&pinctrl_emdio>;
+	pinctrl-names = "default";
 	status = "okay";
 
 	ethphy0: ethernet-phy@1 {
 		compatible = "ethernet-phy-id001c.c916",   /* RTL8211F */
                         "ethernet-phy-ieee802.3-c22";
 		reg = <1>;
-		reset-gpios = <&i2c3_ioexp21 1 GPIO_ACTIVE_LOW>;
 		reset-assert-us = <10000>;
 		reset-deassert-us = <80000>;
+		reset-gpios = <&i2c3_ioexp21 1 GPIO_ACTIVE_LOW>;
 		realtek,clkout-disable;
 	};
 };
 
 &enetc_port0 {
-	pinctrl-names = "default";
-	pinctrl-0 = <&pinctrl_enetc0>;
 	phy-handle = <&ethphy0>;
 	phy-mode = "rgmii-id";
+	pinctrl-0 = <&pinctrl_enetc0>;
+	pinctrl-names = "default";
 	status = "okay";
 };
 
@@ -898,9 +881,9 @@
 &pcie0 {
 	pinctrl-0 = <&pinctrl_pcie0>;
 	pinctrl-names = "default";
-	fsl,refclk-pad-mode = <IMX8_PCIE_REFCLK_PAD_OUTPUT>;
 	reset-gpio = <&i2c3_ioexp23 1 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
 	vpcie-supply = <&reg_pcie0>;
+	fsl,refclk-pad-mode = <IMX8_PCIE_REFCLK_PAD_OUTPUT>;
 	status = "okay";
 };
 
@@ -914,26 +897,26 @@
 &pcie1 {
 	pinctrl-0 = <&pinctrl_pcie1>;
 	pinctrl-names = "default";
-	fsl,refclk-pad-mode = <IMX8_PCIE_REFCLK_PAD_OUTPUT>;
 	reset-gpio = <&i2c3_ioexp23 3 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
 	vpcie-supply = <&reg_pcie1>;
+	fsl,refclk-pad-mode = <IMX8_PCIE_REFCLK_PAD_OUTPUT>;
 	status = "okay";
 };
 
 &pcie1_ep {
 	pinctrl-0 = <&pinctrl_pcie1>;
 	pinctrl-names = "default";
-	fsl,refclk-pad-mode = <IMX8_PCIE_REFCLK_PAD_OUTPUT>;
 	vpcie-supply = <&reg_pcie1>;
+	fsl,refclk-pad-mode = <IMX8_PCIE_REFCLK_PAD_OUTPUT>;
 	status = "disabled";
 };
 
 &dpu {
+	assigned-clock-parents = <&scmi_clk IMX95_CLK_VIDEOPLL1>;
+	assigned-clock-rates = <0>, <3000000000>, <333333333>;
 	assigned-clocks = <&scmi_clk IMX95_CLK_DISP1PIX>,
 			  <&scmi_clk IMX95_CLK_VIDEOPLL1_VCO>,
 			  <&scmi_clk IMX95_CLK_VIDEOPLL1>;
-	assigned-clock-parents = <&scmi_clk IMX95_CLK_VIDEOPLL1>;
-	assigned-clock-rates = <0>, <3000000000>, <333333333>;
 };
 
 /*
@@ -944,8 +927,8 @@
  */
 
 &usb2 {
-	dr_mode = "host";
 	disable-over-current;
+	dr_mode = "host";
 	status = "okay";
 
 	port {
@@ -961,12 +944,12 @@
 };
 
 &usb3_dwc3 {
+	adp-disable;
 	dr_mode = "otg";
 	hnp-disable;
-	srp-disable;
-	adp-disable;
-	usb-role-switch;
 	role-switch-default-mode = "none";
+	srp-disable;
+	usb-role-switch;
 	snps,dis-u1-entry-quirk;
 	snps,dis-u2-entry-quirk;
 	status = "okay";
@@ -979,12 +962,12 @@
 };
 
 &usb3_phy {
+	orientation-switch;
 	fsl,phy-pcs-tx-deemph-3p5db-attenuation-db = <17>;
 	fsl,phy-pcs-tx-swing-full-percent = <100>;
 	fsl,phy-tx-preemp-amp-tune-microamp = <600>;
 	fsl,phy-tx-vboost-level-microvolt = <1156>;
 	fsl,phy-tx-vref-tune-percent = <100>;
-	orientation-switch;
 	status = "okay";
 
 	port {
@@ -995,42 +978,42 @@
 };
 
 &usdhc1 {
-	pinctrl-names = "default", "state_100mhz", "state_200mhz", "sleep";
+	bus-width = <8>;
+	no-sd;
+	no-sdio;
+	non-removable;
 	pinctrl-0 = <&pinctrl_usdhc1>;
 	pinctrl-1 = <&pinctrl_usdhc1_100mhz>;
 	pinctrl-2 = <&pinctrl_usdhc1_200mhz>;
 	pinctrl-3 = <&pinctrl_usdhc1>;
-	bus-width = <8>;
-	non-removable;
-	no-sdio;
-	no-sd;
+	pinctrl-names = "default", "state_100mhz", "state_200mhz", "sleep";
 	status = "okay";
 };
 
 &usdhc2 {
-	pinctrl-names = "default", "state_100mhz", "state_200mhz", "sleep";
+	bus-width = <4>;
+	cd-gpios = <&gpio3 0 GPIO_ACTIVE_LOW>;
 	pinctrl-0 = <&pinctrl_usdhc2>, <&pinctrl_usdhc2_gpio>;
 	pinctrl-1 = <&pinctrl_usdhc2_100mhz>, <&pinctrl_usdhc2_gpio>;
 	pinctrl-2 = <&pinctrl_usdhc2_200mhz>, <&pinctrl_usdhc2_gpio>;
 	pinctrl-3 = <&pinctrl_usdhc2>, <&pinctrl_usdhc2_gpio>;
-	cd-gpios = <&gpio3 0 GPIO_ACTIVE_LOW>;
-	fsl,cd-gpio-wakeup-disable;
+	pinctrl-names = "default", "state_100mhz", "state_200mhz", "sleep";
 	vmmc-supply = <&reg_usdhc2_vmmc>;
-	bus-width = <4>;
+	fsl,cd-gpio-wakeup-disable;
 	status = "okay";
 };
 
 &usdhc3 {
-	pinctrl-names = "default", "state_100mhz", "state_200mhz", "sleep";
+	bus-width = <4>;
+	keep-power-in-suspend;
+	mmc-pwrseq = <&usdhc3_pwrseq>;
+	non-removable;
 	pinctrl-0 = <&pinctrl_usdhc3>;
 	pinctrl-1 = <&pinctrl_usdhc3>;
 	pinctrl-2 = <&pinctrl_usdhc3_200mhz>;
 	pinctrl-3 = <&pinctrl_usdhc3>;
+	pinctrl-names = "default", "state_100mhz", "state_200mhz", "sleep";
 	vmmc-supply = <&reg_usdhc3_vmmc>;
-	mmc-pwrseq = <&usdhc3_pwrseq>;
-	bus-width = <4>;
-	keep-power-in-suspend;
-	non-removable;
 	status = "okay";
 };
 
@@ -1346,38 +1329,38 @@
 	a55-thermal {
 		trips {
 			atrip2: trip2 {
-				temperature = <55000>;
 				hysteresis = <2000>;
+				temperature = <55000>;
 				type = "active";
 			};
 
 			atrip3: trip3 {
-				temperature = <65000>;
 				hysteresis = <2000>;
+				temperature = <65000>;
 				type = "active";
 			};
 
 			atrip4: trip4 {
-				temperature = <75000>;
 				hysteresis = <2000>;
+				temperature = <75000>;
 				type = "active";
 			};
 		};
 
 		cooling-maps {
 			map1 {
-				trip = <&atrip2>;
 				cooling-device = <&fan0 0 1>;
+				trip = <&atrip2>;
 			};
 
 			map2 {
-				trip = <&atrip3>;
 				cooling-device = <&fan0 1 2>;
+				trip = <&atrip3>;
 			};
 
 			map3 {
-				trip = <&atrip4>;
 				cooling-device = <&fan0 2 3>;
+				trip = <&atrip4>;
 			};
 		};
 	};
@@ -1409,7 +1392,6 @@
 
 		cooling-maps {
 			map0 {
-				trip = <&pf5301_alert>;
 				cooling-device =
 					<&A55_0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
 					<&A55_1 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
@@ -1417,6 +1399,7 @@
 					<&A55_3 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
 					<&A55_4 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
 					<&A55_5 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
+				trip = <&pf5301_alert>;
 			};
 		};
 
