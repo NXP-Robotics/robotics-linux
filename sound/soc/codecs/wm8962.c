@@ -2918,7 +2918,6 @@ static int wm8962_set_fll(struct snd_soc_component *component, int fll_id, int s
 {
 	struct wm8962_priv *wm8962 = snd_soc_component_get_drvdata(component);
 	struct _fll_div fll_div;
-	unsigned long time_left;
 	int ret;
 	int fll1 = 0;
 
@@ -3002,24 +3001,7 @@ static int wm8962_set_fll(struct snd_soc_component *component, int fll_id, int s
 
 	dev_dbg(component->dev, "FLL configured for %dHz->%dHz\n", Fref, Fout);
 
-	/* This should be a massive overestimate but go even
-	 * higher if we'll error out
-	 */
-	if (wm8962->irq)
-		time_left = msecs_to_jiffies(5);
-	else
-		time_left = msecs_to_jiffies(1);
-
-	time_left = wait_for_completion_timeout(&wm8962->fll_lock,
-						time_left);
-
-	if (time_left == 0 && wm8962->irq) {
-		dev_err(component->dev, "FLL lock timed out");
-		snd_soc_component_update_bits(component, WM8962_FLL_CONTROL_1,
-				    WM8962_FLL_ENA, 0);
-		pm_runtime_put(component->dev);
-		return -ETIMEDOUT;
-	}
+	msleep(5);
 
 	wm8962->fll_fref = Fref;
 	wm8962->fll_fout = Fout;
@@ -3977,7 +3959,6 @@ static int wm8962_i2c_probe(struct i2c_client *i2c)
 			/* Enable some IRQs by default */
 			regmap_update_bits(wm8962->regmap,
 					   WM8962_INTERRUPT_STATUS_2_MASK,
-					   WM8962_FLL_LOCK_EINT |
 					   WM8962_TEMP_SHUT_EINT |
 					   WM8962_FIFOS_ERR_EINT, 0);
 
