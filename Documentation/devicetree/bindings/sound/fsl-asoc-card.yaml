@@ -56,6 +56,7 @@ properties:
               - fsl,imx6sx-sdb-mqs
               - fsl,imx6sx-sdb-wm8962
               - fsl,imx7d-evk-wm8960
+              - fsl,imx95-navq-wm8962
               - karo,tx53-audio-sgtl5000
               - tq,imx53-mba53-sgtl5000
           - enum:
