@@ -946,6 +946,11 @@ static int fsl_asoc_card_probe(struct platform_device *pdev)
 		priv->codec_priv[0].pll_ratio_s24 = 384;
 		priv->dai_fmt |= SND_SOC_DAIFMT_CBP_CFP;
 		priv->card_type = CARD_WM8962;
+
+		/* MR-NAVQ95 quirk: codec uses external XTAL for clock generation */
+		if (of_device_is_compatible(np, "fsl,imx95-navq-wm8962")) {
+			priv->codec_priv[0].pll_id = WM8962_FLL_OSC;
+		}
 	} else if (of_device_is_compatible(np, "fsl,imx-audio-wm8960")) {
 		codec_dai_name[0] = "wm8960-hifi";
 		priv->codec_priv[0].fll_id = WM8960_SYSCLK_AUTO;
