@@ -1,0 +1,87 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Copyright 2026 NXP
+ *
+ * DT overlay for X-NAVQ95-IO expansion board
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/interrupt-controller/irq.h>
+
+#include "imx95-clock.h"
+#include "imx95-pinfunc.h"
+
+&{/} {
+	reg_audio_spk: regulator-audio-spk {
+		compatible = "regulator-fixed";
+		enable-active-high;
+		gpios = <&i2c4_ioexp20 14 GPIO_ACTIVE_HIGH>;
+		regulator-max-microvolt = <5000000>;
+		regulator-min-microvolt = <5000000>;
+		regulator-name = "audio-spk";
+	};
+
+	sound-wm8962 {
+		compatible = "fsl,imx95-navq-wm8962", "fsl,imx-audio-wm8962";
+		audio-codec = <&wm8962>;
+		audio-cpu = <&sai2>;
+		audio-routing = "Headphone Jack", "HPOUTL",
+				"Headphone Jack", "HPOUTR",
+				"Ext Spk", "SPKOUTL",
+				"Ext Spk", "SPKOUTR",
+				"AMIC", "MICBIAS",
+				"IN3R", "AMIC",
+				"IN1R", "AMIC",
+				"DMICDAT", "DMIC";
+		hp-det-gpios = <&wm8962 4 GPIO_ACTIVE_HIGH>;
+		model = "wm8962-audio-navq95";
+	};
+};
+
+&p3h_i3c2a {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	wm8962: audio-codec@1a {
+		compatible = "wlf,wm8962";
+		reg = <0x1a>;
+		clocks = <&cam24m>;
+		#gpio-cells = <2>;
+		gpio-controller;
+		interrupt-parent = <&i2c4_ioexp20>;
+		interrupts = <6 IRQ_TYPE_EDGE_FALLING>;
+		AVDD-supply = <&reg_1p8v>;
+		CPVDD-supply = <&reg_1p8v>;
+		DBVDD-supply = <&reg_1p8v>;
+		DCVDD-supply = <&reg_1p8v>;
+		MICVDD-supply = <&reg_3p3v>;
+		PLLVDD-supply = <&reg_1p8v>;
+		SPKVDD1-supply = <&reg_audio_spk>;
+		SPKVDD2-supply = <&reg_audio_spk>;
+		gpio-cfg = <0x0>, /* 0x200 - unused */
+			   <0x3>, /* 0x201 (GPIO2) - IRQ */
+			   <0x13>, /* 0x202 (GPIO3) - DMICCLK */
+			   <0x0>, /* 0x203 - unused */
+			   <0x8101>, /* 0x204 (GPIO5) - input */
+			   <0x8014>; /* 0x205 (GPIO6) - DMICDAT */
+	};
+};
+
+&sai2 {
+	pinctrl-0 = <&pinctrl_sai2>;
+	pinctrl-names = "default";
+
+	status = "okay";
+};
+
+&scmi_iomuxc {
+	pinctrl_sai2: sai2grp {
+		fsl,pins = <IMX95_PAD_ENET2_TXC__NETCMIX_TOP_SAI2_TX_BCLK		0x31e>,
+			   <IMX95_PAD_ENET2_TX_CTL__NETCMIX_TOP_SAI2_TX_SYNC		0x31e>,
+			   <IMX95_PAD_ENET2_RX_CTL__NETCMIX_TOP_SAI2_TX_DATA_BIT0	0x31e>,
+			   <IMX95_PAD_ENET2_TD3__NETCMIX_TOP_SAI2_RX_DATA_BIT0		0x31e>;
+	};
+};
