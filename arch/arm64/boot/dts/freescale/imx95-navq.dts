@@ -834,15 +834,6 @@
 	};
 };
 
-&lpuart7 {
-	/* Lidar */
-	pinctrl-0 = <&pinctrl_uart7>;
-	pinctrl-names = "default";
-	uart-has-rtscts;
-
-	status = "okay";
-};
-
 &mali {
 	protected-memory-allocator = <&mali_pma>;
 };
@@ -1049,13 +1040,6 @@
 			   <IMX95_PAD_ENET2_RD0__LPUART4_RX				0x31e>,
 			   <IMX95_PAD_ENET2_TD1__LPUART4_RTS_B				0x31e>,
 			   <IMX95_PAD_ENET2_RD2__LPUART4_CTS_B				0x31e>;
-	};
-
-	pinctrl_uart7: uart7grp {
-		fsl,pins = <IMX95_PAD_GPIO_IO08__LPUART7_TX				0x31e>,
-			   <IMX95_PAD_GPIO_IO09__LPUART7_RX				0x31e>,
-			   <IMX95_PAD_GPIO_IO11__LPUART7_RTS_B				0x31e>,
-			   <IMX95_PAD_GPIO_IO10__LPUART7_CTS_B				0x31e>;
 	};
 
 	pinctrl_usdhc1_100mhz: usdhc1-100mhzgrp {
