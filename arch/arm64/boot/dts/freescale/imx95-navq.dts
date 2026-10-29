@@ -99,13 +99,6 @@
 		memory-region = <&mali_protected>;
 	};
 
-	fan0: pwm-fan {
-		compatible = "pwm-fan";
-		#cooling-cells = <2>;
-		cooling-levels = <64 128 192 255>;
-		pwms = <&tpm6 2 4000000 PWM_POLARITY_INVERTED>;
-	};
-
 	reg_vddl: regulator-1p2v {
 		compatible = "regulator-fixed";
 		regulator-max-microvolt = <1200000>;
@@ -1146,45 +1139,6 @@
 };
 
 &thermal_zones {
-	a55-thermal {
-		cooling-maps {
-			map1 {
-				cooling-device = <&fan0 0 1>;
-				trip = <&atrip2>;
-			};
-
-			map2 {
-				cooling-device = <&fan0 1 2>;
-				trip = <&atrip3>;
-			};
-
-			map3 {
-				cooling-device = <&fan0 2 3>;
-				trip = <&atrip4>;
-			};
-		};
-
-		trips {
-			atrip2: trip2 {
-				hysteresis = <2000>;
-				temperature = <55000>;
-				type = "active";
-			};
-
-			atrip3: trip3 {
-				hysteresis = <2000>;
-				temperature = <65000>;
-				type = "active";
-			};
-
-			atrip4: trip4 {
-				hysteresis = <2000>;
-				temperature = <75000>;
-				type = "active";
-			};
-		};
-	};
-
 	pf09-thermal {
 		polling-delay = <2000>;
 		polling-delay-passive = <250>;
