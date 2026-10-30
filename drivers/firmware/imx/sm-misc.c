@@ -18,6 +18,14 @@ static const struct scmi_imx_misc_proto_ops *imx_misc_ctrl_ops;
 static struct scmi_protocol_handle *ph;
 struct notifier_block scmi_imx_misc_ctrl_nb;
 
+struct scmi_imx_misc_control {
+	u32 id;
+	u32 flags;
+#define SCMI_IMX_MISC_CONTROL_NAME_LEN 20
+	char name[SCMI_IMX_MISC_CONTROL_NAME_LEN];
+	struct scmi_device *sdev;
+};
+
 static const char * const rst_imx95[] = {
 	"cm33_lockup", "cm33_swreq", "cm7_lockup", "cm7_swreq", "fccu",
 	"jtag_sw", "ele", "tempsense", "wdog1", "wdog2", "wdog3", "wdog4",
@@ -98,6 +106,44 @@ static int syslog_show(struct seq_file *file, void *priv)
 }
 DEFINE_SHOW_ATTRIBUTE(syslog);
 
+static int ctrl_show(struct seq_file *file, void *priv)
+{
+	struct scmi_imx_misc_control *ctrl = file->private;
+	int ret;
+	u32 val, num;
+
+	if (!ph)
+		return -ENODEV;
+
+	num = 1;
+	ret = scmi_imx_misc_ctrl_get(ctrl->id, &num, &val);
+	if (ret)
+		return ret;
+
+	seq_printf(file, "0x%x\n", val);
+
+	return 0;
+}
+
+static ssize_t ctrl_write(struct file *file, const char __user *buf, size_t count, loff_t *off)
+{
+	struct seq_file *seq = file->private_data;
+	struct scmi_imx_misc_control *ctrl = seq->private;
+	int ret;
+	u32 val;
+
+	ret = kstrtou32_from_user(buf, count, 16, &val);
+	if (ret)
+		return ret;
+
+	ret = scmi_imx_misc_ctrl_set(ctrl->id, val);
+	if (ret)
+		return ret;
+
+	return count;
+}
+DEFINE_SHOW_STORE_ATTRIBUTE(ctrl);
+
 static void scmi_imx_misc_put(void *p)
 {
 	debugfs_remove((struct dentry *)p);
@@ -155,6 +201,7 @@ static int scmi_imx_misc_ctrl_probe(struct scmi_device *sdev)
 {
 	const struct scmi_handle *handle = sdev->handle;
 	struct device_node *np = sdev->dev.of_node;
+	struct scmi_imx_misc_control *ctrl;
 	struct dentry *scmi_imx_dentry;
 	u32 src_id, flags;
 	int ret, i, num;
@@ -208,6 +255,23 @@ static int scmi_imx_misc_ctrl_probe(struct scmi_device *sdev)
 			if (ret)
 				dev_err(&sdev->dev, "Failed to req notify: %d\n", src_id);
 		}
+
+		ctrl = devm_kzalloc(&sdev->dev, sizeof(*ctrl), GFP_KERNEL);
+		if (!ctrl)
+			continue;
+
+		ctrl->id = src_id;
+		ctrl->flags = flags;
+		ctrl->sdev = sdev;
+		snprintf(ctrl->name, sizeof(ctrl->name), "ctrl-%x", src_id);
+
+		/*
+		 * the file permissions are optimistic - we don't actually know if we can GET/SET
+		 * the control - if the operation is forbidden, the SM firmware will just deny it.
+		 */
+		if (!IS_ERR(scmi_imx_dentry))
+			debugfs_create_file(ctrl->name, S_IRUSR | S_IWUSR,
+					    scmi_imx_dentry, ctrl, &ctrl_fops);
 	}
 
 	scmi_imx_misc_get_reason(sdev);
