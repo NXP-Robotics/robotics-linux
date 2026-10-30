@@ -177,6 +177,10 @@ static int scmi_imx_misc_ctrl_probe(struct scmi_device *sdev)
 		return -EINVAL;
 	}
 
+	scmi_imx_dentry = debugfs_create_dir("scmi_imx", NULL);
+	if (!IS_ERR(scmi_imx_dentry))
+		debugfs_create_file("syslog", 0444, scmi_imx_dentry, &sdev->dev, &syslog_fops);
+
 	scmi_imx_misc_ctrl_nb.notifier_call = &scmi_imx_misc_ctrl_notifier;
 	for (i = 0; i < num; i += 2) {
 		ret = of_property_read_u32_index(np, "nxp,ctrl-ids", i, &src_id);
@@ -205,10 +209,6 @@ static int scmi_imx_misc_ctrl_probe(struct scmi_device *sdev)
 				dev_err(&sdev->dev, "Failed to req notify: %d\n", src_id);
 		}
 	}
-
-	scmi_imx_dentry = debugfs_create_dir("scmi_imx", NULL);
-	if (!IS_ERR(scmi_imx_dentry))
-		debugfs_create_file("syslog", 0444, scmi_imx_dentry, &sdev->dev, &syslog_fops);
 
 	scmi_imx_misc_get_reason(sdev);
 
