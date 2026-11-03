@@ -361,6 +361,10 @@
 	status = "disabled";
 };
 
+&gpio5 {
+	status = "reserved";
+};
+
 &i3c2 {
 	i2c-scl-hz = <400000>;
 	pinctrl-0 = <&pinctrl_i3c2>;
