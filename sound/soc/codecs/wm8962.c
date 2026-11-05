@@ -3546,7 +3546,7 @@ static int wm8962_gpio_get(struct gpio_chip *chip, unsigned int offset)
 	pm_runtime_put(component->dev);
 
 	/* mask is intentional! We (ab)use the fact that GPn_LVL fields share the same mask */
-	return val & WM8962_GP5_LVL;
+	return (val & WM8962_GP5_LVL) >> WM8962_GP5_LVL_SHIFT;
 }
 
 static const struct gpio_chip wm8962_template_chip = {
