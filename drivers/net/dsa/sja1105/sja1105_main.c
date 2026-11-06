@@ -574,8 +574,35 @@ static int sja1105_init_l2_forwarding(struct sja1105_private *priv)
 			if (dsa_is_unused_port(ds, to))
 				continue;
 
-			if (from == to)
+			if (from == to) {
+				/* Normally a port is never allowed to forward a
+				 * frame back out the same port it was received
+				 * on. On the imx95/NavQ95 the SJA1110 CPU port
+				 * is shared by two SR-IOV station interfaces of
+				 * one ENETC conduit: the PSI (A55/Linux) and the
+				 * VSI (M7/PX4). For those two SIs to reach each
+				 * other, a frame ingressing the CPU port must be
+				 * reflected (hairpinned) back out the same CPU
+				 * port. Enable self-reach on the CPU port in all
+				 * three forwarding domains: broadcast and flood
+				 * are required so ARP resolves dynamically with
+				 * no pre-known peer MAC, and reach_port carries
+				 * the resulting unicast. Only the host/CPU port
+				 * is hairpinned; DSA links are left unchanged so
+				 * multi-switch topologies are not affected.
+				 * Link-local gPTP/STP management frames are not
+				 * impacted: they are trapped to the host port via
+				 * the mac_fltres filters, not via these domains.
+				 */
+				if (!dsa_is_cpu_port(ds, from))
+					continue;
+
+				l2fwd[from].bc_domain |= BIT(to);
+				l2fwd[from].fl_domain |= BIT(to);
+
+				sja1105_port_allow_traffic(l2fwd, from, to, true);
 				continue;
+			}
 
 			l2fwd[from].bc_domain |= BIT(to);
 			l2fwd[from].fl_domain |= BIT(to);
