@@ -15,7 +15,7 @@
 	ethernet-switch@1 {
 		compatible = "nxp,sja1110a";
 		reg = <1>;
-		spi-max-frequency = <4000000>;
+		spi-max-frequency = <20000000>;
 		dsa,member = <0 0>;
 
 		ethernet-ports {
