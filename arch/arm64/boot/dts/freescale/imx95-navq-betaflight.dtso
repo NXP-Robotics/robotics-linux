@@ -1,0 +1,15 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Copyright 2026 NXP
+ *
+ * DT overlay for the MR-NAVQ95 Betaflight use-case. Needs to be applied
+ * to the imx95-navq.dtb to support Betaflight.
+ */
+
+/dts-v1/;
+/plugin/;
+
+&usdhc2 {
+	/* owned by M7 */
+	status = "reserved";
+};

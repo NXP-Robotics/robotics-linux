@@ -1187,6 +1187,9 @@ dtb-$(CONFIG_ARCH_MXC) += imx95-navq-dsicsi-lt8912b.dtbo
 dtb-$(CONFIG_ARCH_MXC) += imx95-navq-sja1110a.dtbo
 dtb-$(CONFIG_ARCH_MXC) += imx95-navq-io.dtbo
 
+# use-case specific overlays
+dtb-$(CONFIG_ARCH_MXC) += imx95-navq-betaflight.dtbo
+
 imx95-19x19-verdin-adv7535-dtbs := imx95-19x19-verdin.dtb imx95-19x19-verdin-adv7535.dtbo
 dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-verdin-adv7535.dtb
 
