@@ -82,7 +82,7 @@
 
 		sw-led {
 			default-state = "off";
-			gpios = <&i2c4_ioexp20 14 GPIO_ACTIVE_HIGH>;
+			gpios = <&i2c4_ioexp20 15 GPIO_ACTIVE_HIGH>;
 			label = "sw:status";
 			linux,default-trigger = "timer";
 		};
