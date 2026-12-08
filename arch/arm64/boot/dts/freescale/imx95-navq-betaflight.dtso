@@ -9,6 +9,16 @@
 /dts-v1/;
 /plugin/;
 
+/*
+ * Keep Linux from ever touching the reset line (SD2_RESET_B) as the SD card
+ * is managed by the M7 firmware. We prefer to disable this over using
+ * "regulator-always-on" or "regulator-boot-on" because this regulator is
+ * only used for the SD (which we don't own) power rails.
+ */
+&reg_usdhc2_vmmc {
+	status = "disabled";
+};
+
 &usdhc2 {
 	/* owned by M7 */
 	status = "reserved";
